@@ -1,0 +1,76 @@
+{
+  "TKPW": {
+    "salesTarget": 130000000,
+    "prodsusTargets": {
+      "BAKPAO & SIOMAY": 982800,
+      "BUAH IMPOR": 967200,
+      "BUAH LOKAL": 10010000,
+      "CHILLED FOOD": 278200,
+      "DAIRY FOOD": 397800,
+      "FRIED CHICKEN": 2591680,
+      "FROZEN BENTO": 349960,
+      "HOT SAUSAGE": 1716000,
+      "ICE CREAM": 325000,
+      "KUE BASAH": 48880,
+      "MISTER DONUT": 994760,
+      "MR BREAD": 1008800,
+      "NUGGET & FROZEN PROCESSED FOOD": 397800,
+      "POINT COFFEE": 16848000,
+      "RTE": 304200,
+      "SARI ROTI": 278200,
+      "SAYBREAD": 6084000,
+      "SUB MODUL ONIGIRI": 541320,
+      "TELUR": 1086800
+    }
+  },
+  "T84F": {
+    "salesTarget": 100000000,
+    "prodsusTargets": {
+      "BAKPAO & SIOMAY": 1460000,
+      "BUAH IMPOR": 2779280,
+      "BUAH LOKAL": 9264000,
+      "CHILLED FOOD": 454800,
+      "DAIRY FOOD": 418000,
+      "FRIED CHICKEN": 1860000,
+      "FROZEN BENTO": 950000,
+      "HOT SAUSAGE": 3001000,
+      "ICE CREAM": 353600,
+      "KUE BASAH": 37600,
+      "MR BREAD": 926400,
+      "NUGGET & FROZEN PROCESSED FOOD": 278400,
+      "POINT COFFEE": 15938000,
+      "READY TO SERVE MEAL": 657200,
+      "SARI ROTI": 278400,
+      "SAYBREAD": 2514000,
+      "SAYUR": 928000,
+      "TELUR": 9264000
+    }
+  },
+  "TL9Y": {
+    "salesTarget": 100000000,
+    "prodsusTargets": {
+      "BAKPAO & SIOMAY": 1000000,
+      "BUAH IMPOR": 3001000,
+      "BUAH LOKAL": 10000000,
+      "CHILLED FOOD": 500800,
+      "DAIRY FOOD": 464000,
+      "FRIED CHICKEN": 1400000,
+      "FROZEN BENTO": 425600,
+      "HOT SAUSAGE": 3001000,
+      "ICE CREAM": 399600,
+      "KUE BASAH": 37600,
+      "MISTER DONUT": 1020000,
+      "MR BREAD": 1000000,
+      "NUGGET & FROZEN PROCESSED FOOD": 306000,
+      "POINT COFFEE": 14355600,
+      "READY TO SERVE MEAL": 703200,
+      "RTE": 1046000,
+      "SARI ROTI": 306000,
+      "SAY BURGER": 664000,
+      "SAYBREAD": 2504800,
+      "SAYUR": 1020000,
+      "SUB MODUL ONIGIRI": 324400,
+      "TELUR": 10000000
+    }
+  }
+}

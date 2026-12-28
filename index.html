@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Time Toko Fokus Malam Tahun Baru - Cabang Jombang</title>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --header-bg: #0f172a;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: var(--header-bg);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge-rt {
+      background: #facc15;
+      color: #000;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 17px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+
+    .container {
+      width: 100%;
+      max-width: 1480px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      flex: 1;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #1e293b;
+      margin: 0 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    button, .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button:hover, .file-label:hover { background: #e2e8f0; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .btn-danger:hover { background: #fecaca; }
+
+    textarea, input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea.mono {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11.5px;
+      line-height: 1.4;
+      resize: vertical;
+    }
+
+    .status-bar {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: var(--muted);
+    }
+    .status-bar.ok { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .status-bar.warn { background: #fef9c3; color: #854d0e; border-color: #fef08a; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .parts-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .part-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      padding: 12px;
+    }
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .part-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .canvas-scroll {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .target-editor {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px;
+      background: #f8fafc;
+      margin-top: 8px;
+    }
+    .target-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 11.5px;
+    }
+    .target-row input {
+      padding: 4px 6px;
+      font-size: 11.5px;
+      text-align: right;
+    }
+
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">
+      <div class="badge-rt">MTB</div>
+      <div>
+        <h1>Real Time Toko Fokus Malam Tahun Baru</h1>
+        <p>Cabang Jombang • Monitoring Sales Dry &amp; Prodsus</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-main">
+      <!-- KOLOM KIRI -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>1. Input Data Tarikan Bot</span>
+          </div>
+          <div class="btn-group">
+            <label class="file-label">
+              Upload .TXT
+              <input type="file" id="fileInput" accept=".txt,text/plain" style="display:none" />
+            </label>
+            <button type="button" class="btn-primary" onclick="processAll()">Proses Data</button>
+            <button type="button" class="btn-danger" onclick="clearInput()">Bersihkan</button>
+          </div>
+          <textarea id="rawInput" class="mono" rows="11" placeholder="Paste 1 atau beberapa hasil tarikan posrtreg05bot di sini..."></textarea>
+          <div id="parseStatus" class="status-bar">Menunggu input data tarikan bot...</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>2. Pengaturan &amp; Target</span>
+            <button type="button" onclick="resetAutoDateTime()" style="padding:4px 8px;font-size:11px;">Auto Now</button>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Tanggal Laporan</label>
+              <input type="text" id="reportDate" value="" placeholder="31 DES 2026" oninput="markManualDate(); processAll();" />
+            </div>
+            <div class="form-group">
+              <label>Pukul (WIB)</label>
+              <input type="text" id="reportTime" value="" placeholder="15.00" oninput="markManualTime(); processAll();" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Toko untuk Edit Target Manual</label>
+            <select id="editStoreSelect" onchange="renderTargetEditor()">
+              <option value="">-- Belum ada toko --</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Target Sales Toko (Rp)</label>
+              <input type="number" id="editStoreTarget" value="0" min="0" oninput="saveStoreTarget()" />
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:11.5px;margin-bottom:8px;">
+                <input type="checkbox" id="hideZeroProdsus" checked onchange="processAll()" />
+                Sembunyikan Prodsus 0 / kosong
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-group" style="margin-bottom:4px;">
+            <label class="file-label">
+              Upload Target Excel (.XLSX)
+              <input type="file" id="targetExcelInput" accept=".xlsx,.xls,.csv" style="display:none" />
+            </label>
+            <button type="button" onclick="downloadTargetTemplate()">Template Target</button>
+            <button type="button" onclick="syncTargetsFromGitHub(true)" style="display:none">Sync GitHub</button>
+          </div>
+          <div id="targetStatus" class="status-bar ok" style="margin-top:4px;margin-bottom:6px;">Master target aktif (TKPW, T84F, TL9Y • 31 modul Prodsus) + localStorage.</div>
+
+          <div style="font-size:11px;font-weight:700;color:#475569;margin-top:8px;">Edit Target Prodsus (Rp) — Toko Terpilih:</div>
+          <div id="prodsusTargetEditor" class="target-editor">
+            <div style="font-size:11.5px;color:#64748b;">Paste data bot terlebih dahulu untuk mengatur target per modul Prodsus.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>Preview Laporan (<span id="totalTokoBadge">0</span> Toko)</span>
+            <div class="btn-group" style="margin:0;">
+              <button type="button" class="btn-success" onclick="downloadExcelReport()">Download Excel</button>
+              <button type="button" class="btn-primary" onclick="downloadAllImages()">Download Semua Gambar</button>
+            </div>
+          </div>
+          <div id="actionFeedback" class="status-bar" style="margin-top:0;margin-bottom:12px;display:none;"></div>
+          <div id="partsContainer" class="parts-container">
+            <div class="status-bar">Belum ada data untuk ditampilkan.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Ketikan Ringkasan WA</span>
+            <button type="button" class="btn-success" onclick="copyWAText()">Salin Teks</button>
+          </div>
+          <textarea id="waOutput" class="mono" rows="10" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 . Productivity Analysis Dev Jombang
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'mtb_2026_targets_v2';
+    const DEFAULT_TARGETS = {
+      "TKPW": {
+            "salesTarget": 130000000,
+            "prodsusTargets": {
+                  "BAKPAO & SIOMAY": 982800,
+                  "BUAH IMPOR": 967200,
+                  "BUAH LOKAL": 10010000,
+                  "CHILLED FOOD": 278200,
+                  "DAIRY FOOD": 397800,
+                  "FRIED CHICKEN": 2591680,
+                  "FROZEN BENTO": 349960,
+                  "HOT SAUSAGE": 1716000,
+                  "ICE CREAM": 325000,
+                  "KUE BASAH": 48880,
+                  "MISTER DONUT": 994760,
+                  "MR BREAD": 1008800,
+                  "NUGGET & FROZEN PROCESSED FOOD": 397800,
+                  "POINT COFFEE": 16848000,
+                  "RTE": 304200,
+                  "SARI ROTI": 278200,
+                  "SAYBREAD": 6084000,
+                  "SUB MODUL ONIGIRI": 541320,
+                  "TELUR": 1086800
+            }
+      },
+      "T84F": {
+            "salesTarget": 100000000,
+            "prodsusTargets": {
+                  "BAKPAO & SIOMAY": 1460000,
+                  "BUAH IMPOR": 2779280,
+                  "BUAH LOKAL": 9264000,
+                  "CHILLED FOOD": 454800,
+                  "DAIRY FOOD": 418000,
+                  "FRIED CHICKEN": 1860000,
+                  "FROZEN BENTO": 950000,
+                  "HOT SAUSAGE": 3001000,
+                  "ICE CREAM": 353600,
+                  "KUE BASAH": 37600,
+                  "MR BREAD": 926400,
+                  "NUGGET & FROZEN PROCESSED FOOD": 278400,
+                  "POINT COFFEE": 15938000,
+                  "READY TO SERVE MEAL": 657200,
+                  "SARI ROTI": 278400,
+                  "SAYBREAD": 2514000,
+                  "SAYUR": 928000,
+                  "TELUR": 9264000
+            }
+      },
+      "TL9Y": {
+            "salesTarget": 100000000,
+            "prodsusTargets": {
+                  "BAKPAO & SIOMAY": 1000000,
+                  "BUAH IMPOR": 3001000,
+                  "BUAH LOKAL": 10000000,
+                  "CHILLED FOOD": 500800,
+                  "DAIRY FOOD": 464000,
+                  "FRIED CHICKEN": 1400000,
+                  "FROZEN BENTO": 425600,
+                  "HOT SAUSAGE": 3001000,
+                  "ICE CREAM": 399600,
+                  "KUE BASAH": 37600,
+                  "MISTER DONUT": 1020000,
+                  "MR BREAD": 1000000,
+                  "NUGGET & FROZEN PROCESSED FOOD": 306000,
+                  "POINT COFFEE": 14355600,
+                  "READY TO SERVE MEAL": 703200,
+                  "RTE": 1046000,
+                  "SARI ROTI": 306000,
+                  "SAY BURGER": 664000,
+                  "SAYBREAD": 2504800,
+                  "SAYUR": 1020000,
+                  "SUB MODUL ONIGIRI": 324400,
+                  "TELUR": 10000000
+            }
+      }
+};
+    let targetStore = loadTargets();
+    let parsedStores = [];
+    let renderedCanvases = [];
+    let manualDateEdited = false;
+    let manualTimeEdited = false;
+    let lastTextDate = '';
+    let lastTextTime = '';
+
+    function loadTargets() {
+      const merged = JSON.parse(JSON.stringify(DEFAULT_TARGETS));
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          Object.keys(saved).forEach(kdtk => {
+            const k = String(kdtk).trim().toUpperCase();
+            if (!merged[k]) merged[k] = { salesTarget: 0, prodsusTargets: {} };
+            if (saved[kdtk].salesTarget !== undefined) merged[k].salesTarget = parseLooseNumber(saved[kdtk].salesTarget);
+            merged[k].prodsusTargets = {
+              ...(merged[k].prodsusTargets || {}),
+              ...(saved[kdtk].prodsusTargets || {})
+            };
+          });
+        }
+      } catch (e) {}
+      return merged;
+    }
+
+    function persistTargets() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(targetStore));
+      } catch (e) {}
+    }
+
+    function ensureStoreTarget(kdtk) {
+      if (!targetStore[kdtk]) {
+        targetStore[kdtk] = { salesTarget: 0, prodsusTargets: {} };
+      }
+      if (!targetStore[kdtk].prodsusTargets) targetStore[kdtk].prodsusTargets = {};
+      return targetStore[kdtk];
+    }
+
+    function parseLooseNumber(val) {
+      if (typeof val === 'number') return isFinite(val) ? val : 0;
+      if (val === null || val === undefined) return 0;
+      let s = String(val).trim();
+      if (!s || s === '-') return 0;
+      s = s.replace(/[^\d.,-]/g, '');
+      if (s.includes('.') && s.includes(',')) {
+        s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+      } else if (s.includes(',')) {
+        const p = s.split(',');
+        s = (p.length > 2 || (p[1] && p[1].length === 3)) ? s.replace(/,/g, '') : s.replace(',', '.');
+      } else if (s.includes('.')) {
+        const p = s.split('.');
+        if (p.length > 2 || (p[1] && p[1].length === 3)) s = s.replace(/\./g, '');
+      }
+      const n = parseFloat(s);
+      return isFinite(n) ? n : 0;
+    }
+
+    function fmtNum(n) {
+      return Math.round(n || 0).toLocaleString('en-US');
+    }
+
+    function getNowIndoDate() {
+      const d = new Date();
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+      return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function getNowTimeDot() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatBotDateToIndo(raw) {
+      if (!raw) return '';
+      const map = {
+        january:'JAN', february:'FEB', march:'MAR', april:'APR', may:'MEI', june:'JUN',
+        july:'JUL', august:'AGU', september:'SEP', october:'OKT', november:'NOV', december:'DES',
+        januari:'JAN', februari:'FEB', maret:'MAR', mei:'MEI', juni:'JUN', juli:'JUL',
+        agustus:'AGU', oktober:'OKT', desember:'DES'
+      };
+      const m = raw.trim().match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+      if (m) {
+        const mon = map[m[2].toLowerCase()] || m[2].slice(0, 3).toUpperCase();
+        return `${parseInt(m[1], 10)} ${mon} ${m[3]}`;
+      }
+      return raw.trim().toUpperCase();
+    }
+
+    function markManualDate() { manualDateEdited = true; }
+    function markManualTime() { manualTimeEdited = true; }
+
+    function resetAutoDateTime() {
+      manualDateEdited = false;
+      manualTimeEdited = false;
+      lastTextDate = '';
+      lastTextTime = '';
+      document.getElementById('reportDate').value = getNowIndoDate();
+      document.getElementById('reportTime').value = getNowTimeDot();
+      processAll();
+      showFeedback('Tanggal & Pukul disetel ulang ke waktu sekarang.');
+    }
+
+    function clearInput() {
+      document.getElementById('rawInput').value = '';
+      lastTextDate = '';
+      lastTextTime = '';
+      manualDateEdited = false;
+      manualTimeEdited = false;
+      document.getElementById('reportDate').value = getNowIndoDate();
+      document.getElementById('reportTime').value = getNowTimeDot();
+      processAll();
+    }
+
+    function showFeedback(msg, isOk = true) {
+      const el = document.getElementById('actionFeedback');
+      el.style.display = 'block';
+      el.className = 'status-bar ' + (isOk ? 'ok' : 'warn');
+      el.textContent = msg;
+    }
+
+    // Parse 1 atau banyak blok tarikan posrtreg05bot
+    function parseBotBlocks(text) {
+      const raw = String(text || '').trim();
+      if (!raw) return { stores: [], detectedDate: '', detectedTime: '' };
+
+      // Pisahkan jika ada beberapa blok toko (baik diawali "Berikut data sales toko" maupun "-toko: XXXX")
+      let parts = raw.split(/(?=Berikut\s+data\s+sales\s+toko)/i).filter(p => p.trim());
+      if (parts.length <= 1) {
+        const storeStarts = [...raw.matchAll(/(?:^|\r?\n)\s*-\s*toko\s*:/gi)];
+        if (storeStarts.length > 1) {
+          parts = [];
+          for (let i = 0; i < storeStarts.length; i++) {
+            const start = storeStarts[i].index;
+            const end = i + 1 < storeStarts.length ? storeStarts[i + 1].index : raw.length;
+            const chunk = raw.slice(start, end).trim();
+            if (chunk) parts.push(chunk);
+          }
+        }
+      }
+      const stores = [];
+      let firstDate = '';
+      let firstTime = '';
+
+      for (const block of parts) {
+        const lines = block.split(/\r?\n/);
+        let tgl = '';
+        let jamSampai = '';
+        let kdtk = '';
+        let nama = '';
+        let cabang = '';
+        let asName = '';
+        let amName = '';
+        let inDry = false;
+        let drySpd = 0;
+        let inModul = false;
+        const prodsus = [];
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) continue;
+
+          const mTgl = line.match(/^tgl\s+(.+)$/i);
+          if (mTgl && !tgl) { tgl = mTgl[1].trim(); continue; }
+
+          const mJam = line.match(/s\/d\s+jam\s+(\d{1,2})[:.](\d{2})/i);
+          if (mJam && !jamSampai) { jamSampai = `${mJam[1].padStart(2, '0')}.${mJam[2]}`; continue; }
+
+          if (/^-\s*toko\s*:/i.test(line)) { kdtk = line.split(':').slice(1).join(':').trim().toUpperCase(); continue; }
+          if (/^-\s*nama\s*:/i.test(line)) { nama = line.split(':').slice(1).join(':').trim().toUpperCase(); continue; }
+          if (/^-\s*cabang\s*:/i.test(line)) { cabang = line.split(':').slice(1).join(':').trim().toUpperCase(); continue; }
+          if (/^-\s*AS\s*:/i.test(line)) { asName = line.split(':').slice(1).join(':').trim().toUpperCase(); continue; }
+          if (/^-\s*AM\s*:/i.test(line)) { amName = line.split(':').slice(1).join(':').trim().toUpperCase(); continue; }
+
+          if (/^Jenis Produk\s*:\s*Dry(?:\s|$)/i.test(line)) { inDry = true; continue; }
+          if (/^Jenis Produk\s*:/i.test(line)) { inDry = false; continue; }
+          if (inDry && /^-\s*SPD\s*:/i.test(line)) {
+            drySpd = parseLooseNumber(line.split(':').slice(1).join(':'));
+            inDry = false;
+            continue;
+          }
+
+          if (/^Produk\s+Qty\s+Rp\s+Stock/i.test(line)) { inModul = true; continue; }
+          if (inModul && /^=+/.test(line)) { inModul = false; continue; }
+          if (inModul && /^-+/.test(line)) continue;
+
+          if (inModul) {
+            // Format kolom: NAMA PRODUK   Qty   Rp   Stock
+            const mRow = rawLine.trim().match(/^(.+?)\s+([\d.,]+)\s+([\d.,]+)\s+([\d.,]+)$/);
+            if (mRow) {
+              prodsus.push({
+                name: mRow[1].trim().toUpperCase(),
+                qty: parseLooseNumber(mRow[2]),
+                rp: parseLooseNumber(mRow[3]),
+                stock: parseLooseNumber(mRow[4])
+              });
+            }
+          }
+        }
+
+        if (kdtk) {
+          if (!firstDate && tgl) firstDate = formatBotDateToIndo(tgl);
+          if (!firstTime && jamSampai) firstTime = jamSampai;
+          stores.push({ kdtk, nama: nama || kdtk, cabang, asName, amName, drySpd, prodsus });
+        }
+      }
+
+      return { stores, detectedDate: firstDate, detectedTime: firstTime };
+    }
+
+    function updateStoreSelect() {
+      const sel = document.getElementById('editStoreSelect');
+      const prev = sel.value;
+      if (!parsedStores.length) {
+        sel.innerHTML = '<option value="">-- Belum ada toko --</option>';
+        document.getElementById('editStoreTarget').value = 0;
+        document.getElementById('prodsusTargetEditor').innerHTML = '<div style="font-size:11.5px;color:#64748b;">Paste data bot terlebih dahulu.</div>';
+        return;
+      }
+      sel.innerHTML = parsedStores.map(s => `<option value="${s.kdtk}">${s.kdtk} - ${s.nama}</option>`).join('');
+      sel.value = parsedStores.some(s => s.kdtk === prev) ? prev : parsedStores[0].kdtk;
+      renderTargetEditor();
+    }
+
+    function renderTargetEditor() {
+      const kdtk = document.getElementById('editStoreSelect').value;
+      const store = parsedStores.find(s => s.kdtk === kdtk);
+      const wrap = document.getElementById('prodsusTargetEditor');
+      if (!store) return;
+
+      const t = ensureStoreTarget(kdtk);
+      document.getElementById('editStoreTarget').value = t.salesTarget || 0;
+
+      if (!store.prodsus.length) {
+        wrap.innerHTML = '<div style="font-size:11.5px;color:#64748b;">Tidak ada modul prodsus pada toko ini.</div>';
+        return;
+      }
+
+      wrap.innerHTML = store.prodsus.map(p => {
+        const val = t.prodsusTargets[p.name] || 0;
+        return `
+          <div class="target-row">
+            <span title="Real Time: ${fmtNum(p.rp)}">${p.name} <small style="color:#64748b;">(${fmtNum(p.rp)})</small></span>
+            <input type="number" min="0" value="${val}" oninput="saveProdsusTarget('${kdtk}', '${p.name.replace(/'/g, "\\'")}', this.value)" />
+          </div>`;
+      }).join('');
+    }
+
+    function saveStoreTarget() {
+      const kdtk = document.getElementById('editStoreSelect').value;
+      if (!kdtk) return;
+      const t = ensureStoreTarget(kdtk);
+      t.salesTarget = parseLooseNumber(document.getElementById('editStoreTarget').value);
+      persistTargets();
+      processAll(false);
+    }
+
+    function saveProdsusTarget(kdtk, modName, val) {
+      const t = ensureStoreTarget(kdtk);
+      t.prodsusTargets[modName] = parseLooseNumber(val);
+      persistTargets();
+      processAll(false);
+    }
+
+    function downloadTargetTemplate() {
+      if (typeof XLSX === 'undefined') return alert('SheetJS belum termuat.');
+      const wb = XLSX.utils.book_new();
+      const wsStore = XLSX.utils.json_to_sheet([
+        { KDTK: 'T17C', TARGET_SALES: 15000000 },
+        { KDTK: 'T84F', TARGET_SALES: 100000000 }
+      ]);
+      const wsProd = XLSX.utils.json_to_sheet([
+        { KDTK: 'T17C', PRODSUS: 'READY TO SERVE MEAL', TARGET_RP: 50000 },
+        { KDTK: 'T17C', PRODSUS: 'SARI ROTI', TARGET_RP: 30000 },
+        { KDTK: 'T17C', PRODSUS: 'SAYBREAD', TARGET_RP: 20000 },
+        { KDTK: 'T17C', PRODSUS: 'YUMMY COFFEE GOLD', TARGET_RP: 40000 }
+      ]);
+      XLSX.utils.book_append_sheet(wb, wsStore, 'TARGET_TOKO');
+      XLSX.utils.book_append_sheet(wb, wsProd, 'TARGET_PRODSUS');
+      XLSX.writeFile(wb, 'Template_Target_MTB_2026.xlsx');
+    }
+
+    function getAchColor(ach) {
+      if (ach >= 200) return '#52b788';
+      if (ach >= 150) return '#95d5b2';
+      if (ach >= 100) return '#d8f3dc';
+      if (ach >= 85) return '#ffe699';
+      if (ach >= 70) return '#f8cb9c';
+      if (ach >= 50) return '#f4a261';
+      return '#e76f51';
+    }
+
+    function drawStoreCanvas({ store, salesTarget, prodsusRows, totalProdTarget, totalProdRt, prodAch, salesAch, reportDate, reportTime }) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      const colW = [38, 290, 118, 118, 92]; // NO, NAMA, TARGET, REAL TIME, ACH %
+      const totalW = colW.reduce((a, b) => a + b, 0);
+      const padX = 16;
+      const topH = 58;
+      const rowH = 22;
+      const headH = 24;
+      const gapH = 14;
+      const totalH = topH + headH + rowH + gapH + headH + Math.max(prodsusRows.length, 1) * rowH + rowH + 18;
+
+      const scale = 2;
+      canvas.width = (totalW + padX * 2) * scale;
+      canvas.height = totalH * scale;
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, totalW + padX * 2, totalH);
+
+      // Judul
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 14px Calibri, Arial, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('REAL TIME TOKO FOKUS MALAM TAHUN BARU CABANG JOMBANG', padX, 20);
+      ctx.font = '12.5px Calibri, Arial, sans-serif';
+      ctx.fillText(`TANGGAL ${reportDate} PUKUL ${reportTime} WIB`, padX, 39);
+
+      function cell(x, y, w, h, text, opts = {}) {
+        if (opts.bg) { ctx.fillStyle = opts.bg; ctx.fillRect(x, y, w, h); }
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(x, y, w, h);
+        ctx.fillStyle = opts.color || '#0f172a';
+        ctx.font = `${opts.bold ? 'bold ' : ''}${opts.size || 11.5}px Calibri, Arial, sans-serif`;
+        ctx.textBaseline = 'middle';
+        if (opts.align === 'left') {
+          ctx.textAlign = 'left';
+          ctx.fillText(String(text), x + 6, y + h / 2);
+        } else if (opts.align === 'right') {
+          ctx.textAlign = 'right';
+          ctx.fillText(String(text), x + w - 6, y + h / 2);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillText(String(text), x + w / 2, y + h / 2);
+        }
+      }
+
+      // Tabel 1: Ringkasan Toko
+      let y = topH;
+      let x = padX;
+      ['NO', 'TOKO', 'TARGET', 'REAL TIME', 'ACH %'].forEach((h, i) => {
+        cell(x, y, colW[i], headH, h, { bg: '#d9d9d9', bold: true });
+        x += colW[i];
+      });
+      y += headH;
+      x = padX;
+      cell(x, y, colW[0], rowH, 1, {}); x += colW[0];
+      cell(x, y, colW[1], rowH, `${store.kdtk}-${store.nama}`, { align: 'left', bold: true }); x += colW[1];
+      cell(x, y, colW[2], rowH, fmtNum(salesTarget), { align: 'right' }); x += colW[2];
+      cell(x, y, colW[3], rowH, fmtNum(store.drySpd), { align: 'right', bold: true }); x += colW[3];
+      cell(x, y, colW[4], rowH, salesTarget > 0 ? salesAch.toFixed(2) : '0.00', { bg: salesTarget > 0 ? getAchColor(salesAch) : '#ffffff', bold: true });
+
+      // Tabel 2: PRODSUS
+      y += rowH + gapH;
+      x = padX;
+      ['NO', 'PRODSUS', 'TARGET', 'REAL TIME', 'ACH %'].forEach((h, i) => {
+        cell(x, y, colW[i], headH, h, { bg: '#d9d9d9', bold: true });
+        x += colW[i];
+      });
+      y += headH;
+
+      if (!prodsusRows.length) {
+        cell(padX, y, totalW, rowH, 'Tidak ada Prodsus dengan target / real time > 0', { color: '#64748b' });
+        y += rowH;
+      } else {
+        prodsusRows.forEach((p, idx) => {
+          x = padX;
+          cell(x, y, colW[0], rowH, idx + 1, {}); x += colW[0];
+          cell(x, y, colW[1], rowH, p.name, { align: 'left', size: 11 }); x += colW[1];
+          cell(x, y, colW[2], rowH, fmtNum(p.target), { align: 'right' }); x += colW[2];
+          cell(x, y, colW[3], rowH, fmtNum(p.rp), { align: 'right' }); x += colW[3];
+          cell(x, y, colW[4], rowH, p.target > 0 ? p.ach.toFixed(2) : '0.00', {
+            bg: p.target > 0 ? getAchColor(p.ach) : '#f8fafc',
+            bold: true
+          });
+          y += rowH;
+        });
+      }
+
+      // Baris TOTAL PRODSUS
+      x = padX;
+      cell(x, y, colW[0] + colW[1], rowH, 'TOTAL', { bg: '#a6a6a6', bold: true, align: 'left' });
+      x += colW[0] + colW[1];
+      cell(x, y, colW[2], rowH, fmtNum(totalProdTarget), { bg: '#a6a6a6', bold: true, align: 'right' });
+      x += colW[2];
+      cell(x, y, colW[3], rowH, fmtNum(totalProdRt), { bg: '#a6a6a6', bold: true, align: 'right' });
+      x += colW[3];
+      cell(x, y, colW[4], rowH, totalProdTarget > 0 ? prodAch.toFixed(2) : '0.00', { bg: '#a6a6a6', bold: true });
+
+      return canvas;
+    }
+
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAllImages() {
+      if (!renderedCanvases.length) return showFeedback('Belum ada gambar untuk diunduh.', false);
+      renderedCanvases.forEach((item, idx) => {
+        setTimeout(() => downloadCanvas(item.canvas, item.filename), idx * 250);
+      });
+      showFeedback(`Mengunduh ${renderedCanvases.length} gambar laporan...`);
+    }
+
+    function copyWAText() {
+      const ta = document.getElementById('waOutput');
+      ta.select();
+      navigator.clipboard.writeText(ta.value).then(() => showFeedback('Ringkasan WA berhasil disalin!'));
+    }
+
+    function downloadExcelReport() {
+      if (typeof XLSX === 'undefined') return showFeedback('SheetJS belum termuat.', false);
+      if (!parsedStores.length) return showFeedback('Belum ada data untuk di-export.', false);
+
+      const hideZero = document.getElementById('hideZeroProdsus').checked;
+      const wb = XLSX.utils.book_new();
+      const summaryRows = parsedStores.map((s, idx) => {
+        const t = ensureStoreTarget(s.kdtk);
+        const sTarget = t.salesTarget || 0;
+        const sAch = sTarget > 0 ? (s.drySpd / sTarget) * 100 : 0;
+        let pTgt = 0, pRt = 0;
+        s.prodsus.forEach(p => {
+          const mt = t.prodsusTargets[p.name] || 0;
+          if (!hideZero || mt > 0 || p.rp > 0) {
+            pTgt += mt;
+            pRt += p.rp;
+          }
+        });
+        const pAch = pTgt > 0 ? (pRt / pTgt) * 100 : 0;
+        return {
+          NO: idx + 1,
+          KDTK: s.kdtk,
+          NAMA_TOKO: s.nama,
+          TARGET_SALES: Math.round(sTarget),
+          REAL_TIME_SALES: Math.round(s.drySpd),
+          ACH_SALES_PCT: Number(sAch.toFixed(2)),
+          TARGET_PRODSUS: Math.round(pTgt),
+          REAL_TIME_PRODSUS: Math.round(pRt),
+          ACH_PRODSUS_PCT: Number(pAch.toFixed(2))
+        };
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'RINGKASAN');
+
+      parsedStores.forEach(s => {
+        const t = ensureStoreTarget(s.kdtk);
+        const rows = s.prodsus
+          .map(p => {
+            const mt = t.prodsusTargets[p.name] || 0;
+            const ach = mt > 0 ? (p.rp / mt) * 100 : 0;
+            return { PRODSUS: p.name, TARGET: Math.round(mt), REAL_TIME: Math.round(p.rp), ACH_PCT: Number(ach.toFixed(2)) };
+          })
+          .filter(r => !hideZero || r.TARGET > 0 || r.REAL_TIME > 0)
+          .sort((a, b) => b.ACH_PCT - a.ACH_PCT || b.REAL_TIME - a.REAL_TIME);
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), s.kdtk.slice(0, 31));
+      });
+
+      const fname = `RealTime_MTB_${document.getElementById('reportDate').value.replace(/\s+/g, '_')}.xlsx`;
+      XLSX.writeFile(wb, fname);
+      showFeedback(`Excel berhasil diunduh: ${fname}`);
+    }
+
+    function processAll(refreshSelect = true) {
+      const rawText = document.getElementById('rawInput').value;
+      const { stores, detectedDate, detectedTime } = parseBotBlocks(rawText);
+      parsedStores = stores;
+
+      if (detectedDate) {
+        if (detectedDate !== lastTextDate) {
+          document.getElementById('reportDate').value = detectedDate;
+          manualDateEdited = false;
+          lastTextDate = detectedDate;
+        }
+      } else {
+        if (lastTextDate) {
+          manualDateEdited = false;
+          lastTextDate = '';
+        }
+        if (!manualDateEdited && !document.getElementById('reportDate').value.trim()) {
+          document.getElementById('reportDate').value = getNowIndoDate();
+        }
+      }
+
+      if (detectedTime) {
+        if (detectedTime !== lastTextTime) {
+          document.getElementById('reportTime').value = detectedTime;
+          manualTimeEdited = false;
+          lastTextTime = detectedTime;
+        }
+      } else {
+        if (lastTextTime) {
+          manualTimeEdited = false;
+          lastTextTime = '';
+        }
+        if (!manualTimeEdited && !document.getElementById('reportTime').value.trim()) {
+          document.getElementById('reportTime').value = getNowTimeDot();
+        }
+      }
+
+      if (refreshSelect) updateStoreSelect();
+
+      const reportDate = document.getElementById('reportDate').value || getNowIndoDate();
+      const reportTime = document.getElementById('reportTime').value || getNowTimeDot();
+      const hideZero = document.getElementById('hideZeroProdsus').checked;
+
+      const st = document.getElementById('parseStatus');
+      st.className = stores.length ? 'status-bar ok' : 'status-bar';
+      st.textContent = stores.length
+        ? `Terbaca ${stores.length} toko • Tanggal ${reportDate} Pukul ${reportTime} WIB.`
+        : 'Menunggu input data tarikan bot...';
+
+      document.getElementById('totalTokoBadge').textContent = stores.length;
+
+      const container = document.getElementById('partsContainer');
+      container.innerHTML = '';
+      renderedCanvases = [];
+
+      if (!stores.length) {
+        container.innerHTML = '<div class="status-bar">Belum ada data untuk ditampilkan.</div>';
+        document.getElementById('waOutput').value = '';
+        return;
+      }
+
+      const waLines = [];
+
+      stores.forEach((store, idx) => {
+        const t = ensureStoreTarget(store.kdtk);
+        const salesTarget = t.salesTarget || 0;
+        const salesAch = salesTarget > 0 ? (store.drySpd / salesTarget) * 100 : 0;
+
+        const prodsusRows = store.prodsus
+          .map(p => {
+            const target = t.prodsusTargets[p.name] || 0;
+            const ach = target > 0 ? (p.rp / target) * 100 : 0;
+            return { name: p.name, target, rp: p.rp, ach };
+          })
+          .filter(p => !hideZero || p.target > 0 || p.rp > 0)
+          .sort((a, b) => b.ach - a.ach || b.rp - a.rp);
+
+        const totalProdTarget = prodsusRows.reduce((s, p) => s + p.target, 0);
+        const totalProdRt = prodsusRows.reduce((s, p) => s + p.rp, 0);
+        const prodAch = totalProdTarget > 0 ? (totalProdRt / totalProdTarget) * 100 : 0;
+
+        const cv = drawStoreCanvas({
+          store, salesTarget, prodsusRows, totalProdTarget, totalProdRt, prodAch, salesAch, reportDate, reportTime
+        });
+        const fname = `MTB_${store.kdtk}_${reportDate.replace(/\s+/g, '_')}.png`;
+        renderedCanvases.push({ canvas: cv, filename: fname });
+
+        const box = document.createElement('div');
+        box.className = 'part-box';
+
+        const header = document.createElement('div');
+        header.className = 'part-header';
+        header.innerHTML = `<div class="part-title">${idx + 1}. ${store.kdtk} - ${store.nama} (${prodsusRows.length} Prodsus tampil)</div>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-primary';
+        btn.textContent = `Download ${store.kdtk}`;
+        btn.onclick = () => downloadCanvas(cv, fname);
+        header.appendChild(btn);
+
+        const scroll = document.createElement('div');
+        scroll.className = 'canvas-scroll';
+        scroll.appendChild(cv);
+
+        box.appendChild(header);
+        box.appendChild(scroll);
+        container.appendChild(box);
+
+        waLines.push(
+          `${idx + 1}. ${store.kdtk}-${store.nama} ( ${salesAch.toFixed(2)} % ), Prodsus ( ${prodAch.toFixed(2)} % )`
+        );
+      });
+
+      document.getElementById('waOutput').value = [
+        `REAL TIME TOKO FOKUS MALAM TAHUN BARU CABANG JOMBANG`,
+        `TANGGAL ${reportDate} PUKUL ${reportTime} WIB`,
+        ``,
+        ...waLines,
+        ``,
+        `Terimakasih`
+      ].join('\n');
+    }
+
+    document.getElementById('fileInput').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        document.getElementById('rawInput').value = evt.target.result;
+    
+    // Sync otomatis master target dari GitHub (targets.json / master_tgt.xlsx) saat halaman dibuka
+    const GITHUB_TARGETS_JSON_URL = './targets.json';
+    const GITHUB_TARGETS_XLSX_URL = './master_tgt.xlsx';
+
+    function mergeExternalTargets(externalObj, sourceLabel) {
+      if (!externalObj || typeof externalObj !== 'object') return 0;
+      let count = 0;
+      Object.keys(externalObj).forEach(kdtk => {
+        const k = String(kdtk || '').trim().toUpperCase();
+        if (!k) return;
+        const src = externalObj[kdtk] || {};
+        const entry = ensureStoreTarget(k);
+        if (src.salesTarget !== undefined && src.salesTarget !== null) {
+          const st = parseLooseNumber(src.salesTarget);
+          if (st > 0 || !entry.salesTarget) entry.salesTarget = st;
+        }
+        if (src.prodsusTargets && typeof src.prodsusTargets === 'object') {
+          Object.keys(src.prodsusTargets).forEach(mod => {
+            const m = String(mod || '').trim().toUpperCase();
+            if (!m) return;
+            const val = parseLooseNumber(src.prodsusTargets[mod]);
+            if (val > 0 || !(m in entry.prodsusTargets)) {
+              entry.prodsusTargets[m] = val;
+            }
+          });
+        }
+        count++;
+      });
+      persistTargets();
+      const statusEl = document.getElementById('targetStatus');
+      if (statusEl) {
+        statusEl.className = 'status-bar ok';
+        statusEl.textContent = `Target tersinkron dari GitHub (${sourceLabel}: ${count} toko) + localStorage.`;
+      }
+      return count;
+    }
+
+    async function syncTargetsFromGitHub(forceReload = false) {
+      const cacheBust = `?v=${forceReload ? Date.now() : Math.floor(Date.now() / 60000)}`;
+      try {
+        const res = await fetch(GITHUB_TARGETS_JSON_URL + cacheBust, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const n = mergeExternalTargets(data, 'targets.json');
+          if (n > 0) {
+            renderTargetEditor();
+            processAll(false);
+            return;
+          }
+        }
+      } catch (e) {}
+
+      if (typeof XLSX !== 'undefined') {
+        try {
+          const resX = await fetch(GITHUB_TARGETS_XLSX_URL + cacheBust, { cache: 'no-store' });
+          if (resX.ok) {
+            const buf = await resX.arrayBuffer();
+            const wb = XLSX.read(buf, { type: 'array' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const matrix = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+            if (matrix.length >= 3) {
+              const hdr = matrix[1].map(h => String(h || '').trim().toUpperCase());
+              const kIdx = hdr.indexOf('KDTK');
+              const sIdx = hdr.indexOf('SALES');
+              const parsed = {};
+              if (kIdx >= 0) {
+                for (let r = 2; r < matrix.length; r++) {
+                  const row = matrix[r];
+                  const k = String(row[kIdx] || '').trim().toUpperCase();
+                  if (!k) continue;
+                  const prodsusTargets = {};
+                  for (let c = 0; c < hdr.length; c++) {
+                    if (c === kIdx || c === 1 || c === sIdx) continue;
+                    const mod = hdr[c];
+                    const val = row[c];
+                    if (mod && val !== '' && val !== null && val !== undefined) {
+                      prodsusTargets[mod] = parseLooseNumber(val);
+                    }
+                  }
+                  parsed[k] = {
+                    salesTarget: sIdx >= 0 ? parseLooseNumber(row[sIdx]) : 0,
+                    prodsusTargets
+                  };
+                }
+                const n = mergeExternalTargets(parsed, 'master_tgt.xlsx');
+                if (n > 0) {
+                  renderTargetEditor();
+                  processAll(false);
+                }
+              }
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    processAll(true);
+    syncTargetsFromGitHub(false);
+      };
+      reader.readAsText(f);
+      e.target.value = '';
+    });
+
+    document.getElementById('targetExcelInput').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (!f || typeof XLSX === 'undefined') return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        const wb = XLSX.read(evt.target.result, { type: 'array' });
+        let loaded = 0;
+        if (wb.SheetNames.includes('TARGET_TOKO')) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets['TARGET_TOKO']);
+          rows.forEach(r => {
+            const k = String(r.KDTK || r.kdtk || '').trim().toUpperCase();
+            if (!k) return;
+            ensureStoreTarget(k).salesTarget = parseLooseNumber(r.TARGET_SALES ?? r.TARGET ?? 0);
+            loaded++;
+          });
+        }
+        if (wb.SheetNames.includes('TARGET_PRODSUS')) {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets['TARGET_PRODSUS']);
+          rows.forEach(r => {
+            const k = String(r.KDTK || r.kdtk || '').trim().toUpperCase();
+            const p = String(r.PRODSUS || r.PRODUK || '').trim().toUpperCase();
+            if (!k || !p) return;
+            ensureStoreTarget(k).prodsusTargets[p] = parseLooseNumber(r.TARGET_RP ?? r.TARGET ?? 0);
+            loaded++;
+          });
+        }
+        // Support format matrix master_tgt.xlsx (Row 2: KDTK, NAMA TOKO, SALES, <PRODSUS...>)
+        if (!wb.SheetNames.includes('TARGET_TOKO') && !wb.SheetNames.includes('TARGET_PRODSUS')) {
+          const firstSheet = wb.Sheets[wb.SheetNames[0]];
+          const matrix = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+          if (matrix.length >= 3) {
+            const hdr = matrix[1].map(h => String(h || '').trim().toUpperCase());
+            const kIdx = hdr.indexOf('KDTK');
+            const sIdx = hdr.indexOf('SALES');
+            if (kIdx >= 0) {
+              for (let r = 2; r < matrix.length; r++) {
+                const row = matrix[r];
+                const k = String(row[kIdx] || '').trim().toUpperCase();
+                if (!k) continue;
+                const entry = ensureStoreTarget(k);
+                if (sIdx >= 0 && row[sIdx] !== '' && row[sIdx] !== null) {
+                  entry.salesTarget = parseLooseNumber(row[sIdx]);
+                }
+                for (let c = 0; c < hdr.length; c++) {
+                  if (c === kIdx || c === 1 || c === sIdx) continue;
+                  const mod = hdr[c];
+                  const val = row[c];
+                  if (mod && val !== '' && val !== null && val !== undefined) {
+                    entry.prodsusTargets[mod] = parseLooseNumber(val);
+                  }
+                }
+                loaded++;
+              }
+            }
+          }
+        }
+        persistTargets();
+        document.getElementById('targetStatus').className = 'status-bar ok';
+        document.getElementById('targetStatus').textContent = `Target Excel berhasil dimuat (${loaded} baris).`;
+        renderTargetEditor();
+        processAll(false);
+      };
+      reader.readAsArrayBuffer(f);
+      e.target.value = '';
+    });
+
+    ['input', 'paste'].forEach(ev => {
+      document.getElementById('rawInput').addEventListener(ev, () => setTimeout(() => processAll(true), 20));
+    });
+
+    document.getElementById('reportDate').value = getNowIndoDate();
+    document.getElementById('reportTime').value = getNowTimeDot();
+    setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      const { detectedDate, detectedTime } = parseBotBlocks(document.getElementById('rawInput').value);
+      let changed = false;
+      if (!detectedDate && !manualDateEdited) {
+        const nowD = getNowIndoDate();
+        if (document.getElementById('reportDate').value !== nowD) {
+          document.getElementById('reportDate').value = nowD;
+          changed = true;
+        }
+      }
+      if (!detectedTime && !manualTimeEdited) {
+        const nowT = getNowTimeDot();
+        if (document.getElementById('reportTime').value !== nowT) {
+          document.getElementById('reportTime').value = nowT;
+          changed = true;
+        }
+      }
+      if (changed) processAll(false);
+    }, 30000);
+    processAll(true);
+  </script>
+</body>
+</html>
