@@ -301,11 +301,11 @@
           </div>
 
           <div class="btn-group" style="margin-bottom:4px;">
-            <label class="file-label">
+            <label class="file-label" style="display:none">
               Upload Target Excel (.XLSX)
               <input type="file" id="targetExcelInput" accept=".xlsx,.xls,.csv" style="display:none" />
             </label>
-            <button type="button" onclick="downloadTargetTemplate()">Template Target</button>
+            <button type="button" onclick="downloadTargetTemplate()" style="display:none">Template Target</button>
             <button type="button" onclick="syncTargetsFromGitHub(true)" style="display:none">Sync GitHub</button>
           </div>
           <div id="targetStatus" class="status-bar ok" style="margin-top:4px;margin-bottom:6px;">Master target aktif (TKPW, T84F, TL9Y • 31 modul Prodsus) + localStorage.</div>
