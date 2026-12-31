@@ -755,7 +755,7 @@
 
           if (inModul) {
             // Format kolom: NAMA PRODUK   Qty   Rp   Stock
-            const mRow = rawLine.trim().match(/^(.+?)\s+([\d.,]+)\s+([\d.,]+)\s+([\d.,]+)$/);
+            const mRow = rawLine.trim().match(/^(.+?)\s+(-?[\d.,]+)\s+(-?[\d.,]+)\s+(-?[\d.,]+)$/);
             if (mRow) {
               prodsus.push({
                 name: mRow[1].trim().toUpperCase(),
@@ -1034,7 +1034,7 @@
         let pTgt = 0, pRt = 0;
         s.prodsus.forEach(p => {
           const mt = t.prodsusTargets[p.name] || 0;
-          if (!hideZero || mt > 0 || p.rp > 0) {
+          if (!hideZero || mt > 0 || p.rp !== 0 || (p.stock || 0) < 0) {
             pTgt += mt;
             pRt += p.rp;
           }
@@ -1069,11 +1069,12 @@
               TARGET_RP: Math.round(mt),
               REAL_TIME_QTY: Math.round(qty),
               REAL_TIME_RP: Math.round(p.rp),
+              STOCK: Math.round(p.stock || 0),
               ACH_QTY_PCT: Number(achQty.toFixed(2)),
               ACH_RP_PCT: Number(achRp.toFixed(2))
             };
           })
-          .filter(r => !hideZero || r.TARGET_RP > 0 || r.REAL_TIME_RP > 0 || r.REAL_TIME_QTY > 0)
+          .filter(r => !hideZero || r.TARGET_RP > 0 || r.REAL_TIME_RP !== 0 || r.REAL_TIME_QTY !== 0 || r.STOCK < 0)
           .sort((a, b) => b.ACH_RP_PCT - a.ACH_RP_PCT || b.REAL_TIME_RP - a.REAL_TIME_RP);
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), s.kdtk.slice(0, 31));
       });
@@ -1158,9 +1159,9 @@
             const qty = p.qty || 0;
             const ach = target > 0 ? (p.rp / target) * 100 : 0;
             const qtyAch = targetQty > 0 ? (qty / targetQty) * 100 : 0;
-            return { name: p.name, qty, targetQty, target, rp: p.rp, qtyAch, ach };
+            return { name: p.name, qty, targetQty, target, rp: p.rp, stock: p.stock || 0, qtyAch, ach };
           })
-          .filter(p => !hideZero || p.target > 0 || p.rp > 0 || p.qty > 0)
+          .filter(p => !hideZero || p.target > 0 || p.rp !== 0 || p.qty !== 0 || p.stock < 0)
           .sort((a, b) => b.ach - a.ach || b.rp - a.rp);
 
         const totalProdQty = prodsusRows.reduce((s, p) => s + p.qty, 0);
