@@ -300,15 +300,15 @@
             </div>
           </div>
 
-          <div class="btn-group" style="margin-bottom:4px;">
-            <label class="file-label" style="display:none">
+          <div class="btn-group" style="margin-bottom:4px;display:none;">
+            <label class="file-label">
               Upload Target Excel (.XLSX)
               <input type="file" id="targetExcelInput" accept=".xlsx,.xls,.csv" style="display:none" />
             </label>
-            <button type="button" onclick="downloadTargetTemplate()" style="display:none">Template Target</button>
-            <button type="button" onclick="syncTargetsFromGitHub(true)" style="display:none">Sync GitHub</button>
+            <button type="button" onclick="downloadTargetTemplate()">Template Target</button>
+            <button type="button" onclick="syncTargetsFromGitHub(true)">Sync GitHub</button>
           </div>
-          <div id="targetStatus" class="status-bar ok" style="margin-top:4px;margin-bottom:6px;">Master target aktif (TKPW, T84F, TL9Y • 31 modul Prodsus) + localStorage.</div>
+          <div id="targetStatus" class="status-bar ok" style="margin-top:4px;margin-bottom:6px;">Master target langsung dari master_tgt.xlsx (TKPW, T84F, TL9Y) + localStorage.</div>
 
           <div style="font-size:11px;font-weight:700;color:#475569;margin-top:8px;">Edit Target Prodsus (Rp) — Toko Terpilih:</div>
           <div id="prodsusTargetEditor" class="target-editor">
@@ -352,77 +352,210 @@
     const STORAGE_KEY = 'mtb_2026_targets_v2';
     const DEFAULT_TARGETS = {
       "TKPW": {
-            "salesTarget": 130000000,
+            "salesTarget": 130000000.0,
             "prodsusTargets": {
-                  "BAKPAO & SIOMAY": 982800,
-                  "BUAH IMPOR": 967200,
-                  "BUAH LOKAL": 10010000,
-                  "CHILLED FOOD": 278200,
-                  "DAIRY FOOD": 397800,
-                  "FRIED CHICKEN": 2591680,
-                  "FROZEN BENTO": 349960,
-                  "HOT SAUSAGE": 12000000,
-                  "ICE CREAM": 325000,
-                  "KUE BASAH": 48880,
-                  "MISTER DONUT": 994760,
-                  "MR BREAD": 1008800,
-                  "NUGGET & FROZEN PROCESSED FOOD": 397800,
-                  "POINT COFFEE": 16848000,
-                  "RTE": 304200,
-                  "SARI ROTI": 278200,
-                  "SAYBREAD": 6084000,
-                  "SUB MODUL ONIGIRI": 541320,
-                  "TELUR": 1086800
+                  "BAKPAO & SIOMAY": 982800.0,
+                  "BAKSO & SUKI": 0.0,
+                  "BUAH IMPOR": 967200.0,
+                  "BUAH LOKAL": 10010000.0,
+                  "CHILLED FOOD": 278200.0,
+                  "CRUNCHEE": 0.0,
+                  "DAIRY FOOD": 397800.0,
+                  "FRIED CHICKEN": 2591680.0,
+                  "FROZEN BENTO": 349960.0,
+                  "HOT SAUSAGE": 13000000.0,
+                  "ICE CREAM": 325000.0,
+                  "KUE BASAH": 48880.0,
+                  "MEAT & DELICATESSEN": 0.0,
+                  "MISTER DONUT": 994760.0,
+                  "MR BREAD": 1008800.0,
+                  "NUGGET & FROZEN PROCESSED FOOD": 397800.0,
+                  "OLEH - OLEH NUSANTARA": 0.0,
+                  "POINT COFFEE": 16848000.0,
+                  "PRIME BREAD": 0.0,
+                  "READY TO SERVE MEAL": 0.0,
+                  "RTE": 304200.0,
+                  "RTE OLAHAN": 0.0,
+                  "SARI ROTI": 278200.0,
+                  "SAY BURGER": 0.0,
+                  "SAYBREAD": 6084000.0,
+                  "SAYUR": 0.0,
+                  "SUB MODUL ONIGIRI": 541320.0,
+                  "TELUR": 1086800.0,
+                  "YUMMY CAKE": 0.0,
+                  "YUMMY COFFEE GOLD": 0.0,
+                  "YUMMY PIZZA": 0.0
+            },
+            "prodsusQtyTargets": {
+                  "BAKPAO & SIOMAY": 178.6909090909091,
+                  "BAKSO & SUKI": 0.0,
+                  "BUAH IMPOR": 0.0,
+                  "BUAH LOKAL": 1001.0,
+                  "CHILLED FOOD": 27.82,
+                  "CRUNCHEE": 0.0,
+                  "DAIRY FOOD": 79.56,
+                  "FRIED CHICKEN": 167.20516129032256,
+                  "FROZEN BENTO": 17.498,
+                  "HOT SAUSAGE": 1000.0,
+                  "ICE CREAM": 65.0,
+                  "KUE BASAH": 2.025142857142857,
+                  "MEAT & DELICATESSEN": 0.0,
+                  "MISTER DONUT": 0.0,
+                  "MR BREAD": 183.41818181818184,
+                  "NUGGET & FROZEN PROCESSED FOOD": 15.912,
+                  "OLEH - OLEH NUSANTARA": 0.0,
+                  "POINT COFFEE": 673.92,
+                  "PRIME BREAD": 0.0,
+                  "READY TO SERVE MEAL": 0.0,
+                  "RTE": 17.894117647058824,
+                  "RTE OLAHAN": 0.0,
+                  "SARI ROTI": 27.82,
+                  "SAY BURGER": 0.0,
+                  "SAYBREAD": 486.72,
+                  "SAYUR": 0.0,
+                  "SUB MODUL ONIGIRI": 41.63999999999999,
+                  "TELUR": 434.72,
+                  "YUMMY CAKE": 0.0,
+                  "YUMMY COFFEE GOLD": 0.0,
+                  "YUMMY PIZZA": 0.0
             }
       },
       "T84F": {
-            "salesTarget": 100000000,
+            "salesTarget": 100000000.0,
             "prodsusTargets": {
-                  "BAKPAO & SIOMAY": 1460000,
-                  "BUAH IMPOR": 2779280,
-                  "BUAH LOKAL": 9264000,
-                  "CHILLED FOOD": 454800,
-                  "DAIRY FOOD": 418000,
-                  "FRIED CHICKEN": 1860000,
-                  "FROZEN BENTO": 950000,
-                  "HOT SAUSAGE": 12000000,
-                  "ICE CREAM": 353600,
-                  "KUE BASAH": 37600,
-                  "MR BREAD": 926400,
-                  "NUGGET & FROZEN PROCESSED FOOD": 278400,
-                  "POINT COFFEE": 15938000,
-                  "READY TO SERVE MEAL": 657200,
-                  "SARI ROTI": 278400,
-                  "SAYBREAD": 2514000,
-                  "SAYUR": 928000,
-                  "TELUR": 9264000
+                  "BAKPAO & SIOMAY": 1460000.0,
+                  "BAKSO & SUKI": 0.0,
+                  "BUAH IMPOR": 2779280.0,
+                  "BUAH LOKAL": 9264000.0,
+                  "CHILLED FOOD": 454800.0,
+                  "CRUNCHEE": 0.0,
+                  "DAIRY FOOD": 418000.0,
+                  "FRIED CHICKEN": 1860000.0,
+                  "FROZEN BENTO": 950000.0,
+                  "HOT SAUSAGE": 13000000.0,
+                  "ICE CREAM": 353600.0,
+                  "KUE BASAH": 37600.0,
+                  "MEAT & DELICATESSEN": 0.0,
+                  "MISTER DONUT": 0.0,
+                  "MR BREAD": 926400.0,
+                  "NUGGET & FROZEN PROCESSED FOOD": 278400.0,
+                  "OLEH - OLEH NUSANTARA": 0.0,
+                  "POINT COFFEE": 15938000.0,
+                  "PRIME BREAD": 0.0,
+                  "READY TO SERVE MEAL": 657200.0,
+                  "RTE": 0.0,
+                  "RTE OLAHAN": 0.0,
+                  "SARI ROTI": 278400.0,
+                  "SAY BURGER": 0.0,
+                  "SAYBREAD": 2514000.0,
+                  "SAYUR": 928000.0,
+                  "SUB MODUL ONIGIRI": 0.0,
+                  "TELUR": 9264000.0,
+                  "YUMMY CAKE": 0.0,
+                  "YUMMY COFFEE GOLD": 0.0,
+                  "YUMMY PIZZA": 0.0
+            },
+            "prodsusQtyTargets": {
+                  "BAKPAO & SIOMAY": 265.45454545454544,
+                  "BAKSO & SUKI": 0.0,
+                  "BUAH IMPOR": 0.0,
+                  "BUAH LOKAL": 926.4,
+                  "CHILLED FOOD": 46.08,
+                  "CRUNCHEE": 0.0,
+                  "DAIRY FOOD": 83.59999999999998,
+                  "FRIED CHICKEN": 120.0,
+                  "FROZEN BENTO": 47.5,
+                  "HOT SAUSAGE": 1000.0,
+                  "ICE CREAM": 70.72,
+                  "KUE BASAH": 10.742857142857142,
+                  "MEAT & DELICATESSEN": 0.0,
+                  "MISTER DONUT": 0.0,
+                  "MR BREAD": 168.43636363636364,
+                  "NUGGET & FROZEN PROCESSED FOOD": 2.104,
+                  "OLEH - OLEH NUSANTARA": 0.0,
+                  "POINT COFFEE": 637.52,
+                  "PRIME BREAD": 0.0,
+                  "READY TO SERVE MEAL": 66.32,
+                  "RTE": 0.0,
+                  "RTE OLAHAN": 0.0,
+                  "SARI ROTI": 28.6,
+                  "SAY BURGER": 0.0,
+                  "SAYBREAD": 201.12,
+                  "SAYUR": 92.8,
+                  "SUB MODUL ONIGIRI": 0.0,
+                  "TELUR": 3705.6,
+                  "YUMMY CAKE": 0.0,
+                  "YUMMY COFFEE GOLD": 0.0,
+                  "YUMMY PIZZA": 0.0
             }
       },
       "TL9Y": {
-            "salesTarget": 100000000,
+            "salesTarget": 100000000.0,
             "prodsusTargets": {
-                  "BAKPAO & SIOMAY": 1000000,
-                  "BUAH IMPOR": 3001000,
-                  "BUAH LOKAL": 10000000,
-                  "CHILLED FOOD": 500800,
-                  "DAIRY FOOD": 464000,
-                  "FRIED CHICKEN": 1400000,
-                  "FROZEN BENTO": 425600,
-                  "HOT SAUSAGE": 12000000,
-                  "ICE CREAM": 399600,
-                  "KUE BASAH": 37600,
-                  "MISTER DONUT": 1020000,
-                  "MR BREAD": 1000000,
-                  "NUGGET & FROZEN PROCESSED FOOD": 306000,
-                  "POINT COFFEE": 14355600,
-                  "READY TO SERVE MEAL": 703200,
-                  "RTE": 1046000,
-                  "SARI ROTI": 306000,
-                  "SAY BURGER": 664000,
-                  "SAYBREAD": 2504800,
-                  "SAYUR": 1020000,
-                  "SUB MODUL ONIGIRI": 324400,
-                  "TELUR": 10000000
+                  "BAKPAO & SIOMAY": 1000000.0,
+                  "BAKSO & SUKI": 0.0,
+                  "BUAH IMPOR": 3001000.0,
+                  "BUAH LOKAL": 10000000.0,
+                  "CHILLED FOOD": 500800.0,
+                  "CRUNCHEE": 0.0,
+                  "DAIRY FOOD": 464000.0,
+                  "FRIED CHICKEN": 1400000.0,
+                  "FROZEN BENTO": 425600.0,
+                  "HOT SAUSAGE": 13000000.0,
+                  "ICE CREAM": 399600.0,
+                  "KUE BASAH": 37600.0,
+                  "MEAT & DELICATESSEN": 0.0,
+                  "MISTER DONUT": 1020000.0,
+                  "MR BREAD": 1000000.0,
+                  "NUGGET & FROZEN PROCESSED FOOD": 306000.0,
+                  "OLEH - OLEH NUSANTARA": 0.0,
+                  "POINT COFFEE": 14355600.0,
+                  "PRIME BREAD": 0.0,
+                  "READY TO SERVE MEAL": 703200.0,
+                  "RTE": 1046000.0,
+                  "RTE OLAHAN": 0.0,
+                  "SARI ROTI": 306000.0,
+                  "SAY BURGER": 664000.0,
+                  "SAYBREAD": 2504800.0,
+                  "SAYUR": 1020000.0,
+                  "SUB MODUL ONIGIRI": 324400.0,
+                  "TELUR": 10000000.0,
+                  "YUMMY CAKE": 0.0,
+                  "YUMMY COFFEE GOLD": 0.0,
+                  "YUMMY PIZZA": 0.0
+            },
+            "prodsusQtyTargets": {
+                  "BAKPAO & SIOMAY": 181.8181818181818,
+                  "BAKSO & SUKI": 0.0,
+                  "BUAH IMPOR": 0.0,
+                  "BUAH LOKAL": 1000.0,
+                  "CHILLED FOOD": 50.08,
+                  "CRUNCHEE": 0.0,
+                  "DAIRY FOOD": 92.79999999999998,
+                  "FRIED CHICKEN": 90.32258064516128,
+                  "FROZEN BENTO": 21.28,
+                  "HOT SAUSAGE": 1000.0,
+                  "ICE CREAM": 79.92,
+                  "KUE BASAH": 8.885714285714284,
+                  "MEAT & DELICATESSEN": 0.0,
+                  "MISTER DONUT": 0.0,
+                  "MR BREAD": 181.8181818181818,
+                  "NUGGET & FROZEN PROCESSED FOOD": 12.239999999999998,
+                  "OLEH - OLEH NUSANTARA": 0.0,
+                  "POINT COFFEE": 574.2239999999999,
+                  "PRIME BREAD": 0.0,
+                  "READY TO SERVE MEAL": 70.32,
+                  "RTE": 61.529411764705884,
+                  "RTE OLAHAN": 0.0,
+                  "SARI ROTI": 30.6,
+                  "SAY BURGER": 33.2,
+                  "SAYBREAD": 200.38400000000001,
+                  "SAYUR": 102.0,
+                  "SUB MODUL ONIGIRI": 24.953846153846154,
+                  "TELUR": 4000.0,
+                  "YUMMY CAKE": 0.0,
+                  "YUMMY COFFEE GOLD": 0.0,
+                  "YUMMY PIZZA": 0.0
             }
       }
 };
@@ -448,6 +581,10 @@
               ...(merged[k].prodsusTargets || {}),
               ...(saved[kdtk].prodsusTargets || {})
             };
+            merged[k].prodsusQtyTargets = {
+              ...(merged[k].prodsusQtyTargets || {}),
+              ...(saved[kdtk].prodsusQtyTargets || {})
+            };
           });
         }
       } catch (e) {}
@@ -465,6 +602,7 @@
         targetStore[kdtk] = { salesTarget: 0, prodsusTargets: {} };
       }
       if (!targetStore[kdtk].prodsusTargets) targetStore[kdtk].prodsusTargets = {};
+      if (!targetStore[kdtk].prodsusQtyTargets) targetStore[kdtk].prodsusQtyTargets = {};
       return targetStore[kdtk];
     }
 
@@ -668,11 +806,14 @@
       }
 
       wrap.innerHTML = store.prodsus.map(p => {
-        const val = t.prodsusTargets[p.name] || 0;
+        const valRp = t.prodsusTargets[p.name] || 0;
+        const valQty = t.prodsusQtyTargets[p.name] || 0;
+        const esc = p.name.replace(/'/g, "\'");
         return `
-          <div class="target-row">
-            <span title="Real Time: ${fmtNum(p.rp)}">${p.name} <small style="color:#64748b;">(${fmtNum(p.rp)})</small></span>
-            <input type="number" min="0" value="${val}" oninput="saveProdsusTarget('${kdtk}', '${p.name.replace(/'/g, "\\'")}', this.value)" />
+          <div class="target-row" style="grid-template-columns: 1fr 78px 92px;">
+            <span title="RT: ${fmtNum(p.qty)} qty / ${fmtNum(p.rp)} rp">${p.name} <small style="color:#64748b;">(${fmtNum(p.qty)}/${fmtNum(p.rp)})</small></span>
+            <input type="number" min="0" step="any" title="Target QTY" value="${valQty}" oninput="saveProdsusQtyTarget('${kdtk}', '${esc}', this.value)" />
+            <input type="number" min="0" step="any" title="Target RP" value="${valRp}" oninput="saveProdsusTarget('${kdtk}', '${esc}', this.value)" />
           </div>`;
       }).join('');
     }
@@ -689,6 +830,13 @@
     function saveProdsusTarget(kdtk, modName, val) {
       const t = ensureStoreTarget(kdtk);
       t.prodsusTargets[modName] = parseLooseNumber(val);
+      persistTargets();
+      processAll(false);
+    }
+
+    function saveProdsusQtyTarget(kdtk, modName, val) {
+      const t = ensureStoreTarget(kdtk);
+      t.prodsusQtyTargets[modName] = parseLooseNumber(val);
       persistTargets();
       processAll(false);
     }
@@ -721,18 +869,20 @@
       return '#e76f51';
     }
 
-    function drawStoreCanvas({ store, salesTarget, prodsusRows, totalProdTarget, totalProdRt, prodAch, salesAch, reportDate, reportTime }) {
+    function drawStoreCanvas({ store, salesTarget, prodsusRows, totalProdQty, totalProdTargetQty, totalProdTarget, totalProdRt, prodQtyAch, prodAch, salesAch, reportDate, reportTime }) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
 
-      const colW = [38, 290, 118, 118, 92]; // NO, NAMA, TARGET, REAL TIME, ACH %
+      // Sub-columns: [NO, PRODSUS, T_QTY, T_RP, RT_QTY, RT_RP, ACH_QTY, ACH_RP]
+      const colW = [42, 230, 76, 108, 76, 108, 74, 74];
       const totalW = colW.reduce((a, b) => a + b, 0);
       const padX = 16;
       const topH = 58;
       const rowH = 22;
       const headH = 24;
+      const subHeadH = 22;
       const gapH = 14;
-      const totalH = topH + headH + rowH + gapH + headH + Math.max(prodsusRows.length, 1) * rowH + rowH + 18;
+      const totalH = topH + headH + rowH + gapH + headH + subHeadH + Math.max(prodsusRows.length, 1) * rowH + rowH + 18;
 
       const scale = 2;
       canvas.width = (totalW + padX * 2) * scale;
@@ -786,14 +936,31 @@
       cell(x, y, colW[3], rowH, fmtNum(store.drySpd), { align: 'right', bold: true }); x += colW[3];
       cell(x, y, colW[4], rowH, salesTarget > 0 ? salesAch.toFixed(2) : '0.00', { bg: salesTarget > 0 ? getAchColor(salesAch) : '#ffffff', bold: true });
 
-      // Tabel 2: PRODSUS
+      // Tabel 2: PRODSUS (Header bertingkat sesuai referensi)
       y += rowH + gapH;
-      x = padX;
-      ['NO', 'PRODSUS', 'TARGET', 'REAL TIME', 'ACH %'].forEach((h, i) => {
-        cell(x, y, colW[i], headH, h, { bg: '#d9d9d9', bold: true });
-        x += colW[i];
-      });
-      y += headH;
+      const topHeadH = headH + subHeadH;
+      cell(padX, y, colW[0], topHeadH, 'NO', { bg: '#d9d9d9', bold: true });
+      cell(padX + colW[0], y, colW[1], topHeadH, 'PRODSUS', { bg: '#d9d9d9', bold: true });
+
+      const gTargetW = colW[2] + colW[3];
+      const gRtW = colW[4] + colW[5];
+      const gAchW = colW[6] + colW[7];
+      const gTargetX = padX + colW[0] + colW[1];
+      const gRtX = gTargetX + gTargetW;
+      const gAchX = gRtX + gRtW;
+
+      cell(gTargetX, y, gTargetW, headH, 'TARGET', { bg: '#d9d9d9', bold: true });
+      cell(gRtX, y, gRtW, headH, 'REAL TIME', { bg: '#d9d9d9', bold: true });
+      cell(gAchX, y, gAchW, headH, 'ACH %', { bg: '#d9d9d9', bold: true });
+
+      const subY = y + headH;
+      cell(gTargetX, subY, colW[2], subHeadH, 'QTY', { bg: '#e5e7eb', bold: true });
+      cell(gTargetX + colW[2], subY, colW[3], subHeadH, 'RP', { bg: '#e5e7eb', bold: true });
+      cell(gRtX, subY, colW[4], subHeadH, 'QTY', { bg: '#e5e7eb', bold: true });
+      cell(gRtX + colW[4], subY, colW[5], subHeadH, 'RP', { bg: '#e5e7eb', bold: true });
+      cell(gAchX, subY, colW[6], subHeadH, 'QTY', { bg: '#e5e7eb', bold: true });
+      cell(gAchX + colW[6], subY, colW[7], subHeadH, 'RP', { bg: '#e5e7eb', bold: true });
+      y += topHeadH;
 
       if (!prodsusRows.length) {
         cell(padX, y, totalW, rowH, 'Tidak ada Prodsus dengan target / real time > 0', { color: '#64748b' });
@@ -803,9 +970,15 @@
           x = padX;
           cell(x, y, colW[0], rowH, idx + 1, {}); x += colW[0];
           cell(x, y, colW[1], rowH, p.name, { align: 'left', size: 11 }); x += colW[1];
-          cell(x, y, colW[2], rowH, fmtNum(p.target), { align: 'right' }); x += colW[2];
-          cell(x, y, colW[3], rowH, fmtNum(p.rp), { align: 'right' }); x += colW[3];
-          cell(x, y, colW[4], rowH, p.target > 0 ? p.ach.toFixed(2) : '0.00', {
+          cell(x, y, colW[2], rowH, fmtNum(p.targetQty), { align: 'right' }); x += colW[2];
+          cell(x, y, colW[3], rowH, fmtNum(p.target), { align: 'right' }); x += colW[3];
+          cell(x, y, colW[4], rowH, fmtNum(p.qty), { align: 'right' }); x += colW[4];
+          cell(x, y, colW[5], rowH, fmtNum(p.rp), { align: 'right' }); x += colW[5];
+          cell(x, y, colW[6], rowH, p.targetQty > 0 ? p.qtyAch.toFixed(2) : '0.00', {
+            bg: p.targetQty > 0 ? getAchColor(p.qtyAch) : '#f8fafc',
+            bold: true
+          }); x += colW[6];
+          cell(x, y, colW[7], rowH, p.target > 0 ? p.ach.toFixed(2) : '0.00', {
             bg: p.target > 0 ? getAchColor(p.ach) : '#f8fafc',
             bold: true
           });
@@ -817,11 +990,12 @@
       x = padX;
       cell(x, y, colW[0] + colW[1], rowH, 'TOTAL', { bg: '#a6a6a6', bold: true, align: 'left' });
       x += colW[0] + colW[1];
-      cell(x, y, colW[2], rowH, fmtNum(totalProdTarget), { bg: '#a6a6a6', bold: true, align: 'right' });
-      x += colW[2];
-      cell(x, y, colW[3], rowH, fmtNum(totalProdRt), { bg: '#a6a6a6', bold: true, align: 'right' });
-      x += colW[3];
-      cell(x, y, colW[4], rowH, totalProdTarget > 0 ? prodAch.toFixed(2) : '0.00', { bg: '#a6a6a6', bold: true });
+      cell(x, y, colW[2], rowH, fmtNum(totalProdTargetQty), { bg: '#a6a6a6', bold: true, align: 'right' }); x += colW[2];
+      cell(x, y, colW[3], rowH, fmtNum(totalProdTarget), { bg: '#a6a6a6', bold: true, align: 'right' }); x += colW[3];
+      cell(x, y, colW[4], rowH, fmtNum(totalProdQty), { bg: '#a6a6a6', bold: true, align: 'right' }); x += colW[4];
+      cell(x, y, colW[5], rowH, fmtNum(totalProdRt), { bg: '#a6a6a6', bold: true, align: 'right' }); x += colW[5];
+      cell(x, y, colW[6], rowH, totalProdTargetQty > 0 ? prodQtyAch.toFixed(2) : '0.00', { bg: '#a6a6a6', bold: true }); x += colW[6];
+      cell(x, y, colW[7], rowH, totalProdTarget > 0 ? prodAch.toFixed(2) : '0.00', { bg: '#a6a6a6', bold: true });
 
       return canvas;
     }
@@ -885,11 +1059,22 @@
         const rows = s.prodsus
           .map(p => {
             const mt = t.prodsusTargets[p.name] || 0;
-            const ach = mt > 0 ? (p.rp / mt) * 100 : 0;
-            return { PRODSUS: p.name, TARGET: Math.round(mt), REAL_TIME: Math.round(p.rp), ACH_PCT: Number(ach.toFixed(2)) };
+            const tgtQty = t.prodsusQtyTargets[p.name] || 0;
+            const qty = p.qty || 0;
+            const achRp = mt > 0 ? (p.rp / mt) * 100 : 0;
+            const achQty = tgtQty > 0 ? (qty / tgtQty) * 100 : 0;
+            return {
+              PRODSUS: p.name,
+              TARGET_QTY: Number(tgtQty.toFixed(2)),
+              TARGET_RP: Math.round(mt),
+              REAL_TIME_QTY: Math.round(qty),
+              REAL_TIME_RP: Math.round(p.rp),
+              ACH_QTY_PCT: Number(achQty.toFixed(2)),
+              ACH_RP_PCT: Number(achRp.toFixed(2))
+            };
           })
-          .filter(r => !hideZero || r.TARGET > 0 || r.REAL_TIME > 0)
-          .sort((a, b) => b.ACH_PCT - a.ACH_PCT || b.REAL_TIME - a.REAL_TIME);
+          .filter(r => !hideZero || r.TARGET_RP > 0 || r.REAL_TIME_RP > 0 || r.REAL_TIME_QTY > 0)
+          .sort((a, b) => b.ACH_RP_PCT - a.ACH_RP_PCT || b.REAL_TIME_RP - a.REAL_TIME_RP);
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), s.kdtk.slice(0, 31));
       });
 
@@ -969,18 +1154,24 @@
         const prodsusRows = store.prodsus
           .map(p => {
             const target = t.prodsusTargets[p.name] || 0;
+            const targetQty = t.prodsusQtyTargets[p.name] || 0;
+            const qty = p.qty || 0;
             const ach = target > 0 ? (p.rp / target) * 100 : 0;
-            return { name: p.name, target, rp: p.rp, ach };
+            const qtyAch = targetQty > 0 ? (qty / targetQty) * 100 : 0;
+            return { name: p.name, qty, targetQty, target, rp: p.rp, qtyAch, ach };
           })
-          .filter(p => !hideZero || p.target > 0 || p.rp > 0)
+          .filter(p => !hideZero || p.target > 0 || p.rp > 0 || p.qty > 0)
           .sort((a, b) => b.ach - a.ach || b.rp - a.rp);
 
+        const totalProdQty = prodsusRows.reduce((s, p) => s + p.qty, 0);
+        const totalProdTargetQty = prodsusRows.reduce((s, p) => s + p.targetQty, 0);
         const totalProdTarget = prodsusRows.reduce((s, p) => s + p.target, 0);
         const totalProdRt = prodsusRows.reduce((s, p) => s + p.rp, 0);
+        const prodQtyAch = totalProdTargetQty > 0 ? (totalProdQty / totalProdTargetQty) * 100 : 0;
         const prodAch = totalProdTarget > 0 ? (totalProdRt / totalProdTarget) * 100 : 0;
 
         const cv = drawStoreCanvas({
-          store, salesTarget, prodsusRows, totalProdTarget, totalProdRt, prodAch, salesAch, reportDate, reportTime
+          store, salesTarget, prodsusRows, totalProdQty, totalProdTargetQty, totalProdTarget, totalProdRt, prodQtyAch, prodAch, salesAch, reportDate, reportTime
         });
         const fname = `MTB_${store.kdtk}_${reportDate.replace(/\s+/g, '_')}.png`;
         renderedCanvases.push({ canvas: cv, filename: fname });
@@ -1028,104 +1219,6 @@
       reader.onload = evt => {
         document.getElementById('rawInput').value = evt.target.result;
     
-    // Sync otomatis master target dari GitHub (targets.json / master_tgt.xlsx) saat halaman dibuka
-    const GITHUB_TARGETS_JSON_URL = './targets.json';
-    const GITHUB_TARGETS_XLSX_URL = './master_tgt.xlsx';
-
-    function mergeExternalTargets(externalObj, sourceLabel) {
-      if (!externalObj || typeof externalObj !== 'object') return 0;
-      let count = 0;
-      Object.keys(externalObj).forEach(kdtk => {
-        const k = String(kdtk || '').trim().toUpperCase();
-        if (!k) return;
-        const src = externalObj[kdtk] || {};
-        const entry = ensureStoreTarget(k);
-        if (src.salesTarget !== undefined && src.salesTarget !== null) {
-          const st = parseLooseNumber(src.salesTarget);
-          if (st > 0 || !entry.salesTarget) entry.salesTarget = st;
-        }
-        if (src.prodsusTargets && typeof src.prodsusTargets === 'object') {
-          Object.keys(src.prodsusTargets).forEach(mod => {
-            const m = String(mod || '').trim().toUpperCase();
-            if (!m) return;
-            const val = parseLooseNumber(src.prodsusTargets[mod]);
-            if (val > 0 || !(m in entry.prodsusTargets)) {
-              entry.prodsusTargets[m] = val;
-            }
-          });
-        }
-        count++;
-      });
-      persistTargets();
-      const statusEl = document.getElementById('targetStatus');
-      if (statusEl) {
-        statusEl.className = 'status-bar ok';
-        statusEl.textContent = `Target tersinkron dari GitHub (${sourceLabel}: ${count} toko) + localStorage.`;
-      }
-      return count;
-    }
-
-    async function syncTargetsFromGitHub(forceReload = false) {
-      const cacheBust = `?v=${forceReload ? Date.now() : Math.floor(Date.now() / 60000)}`;
-      try {
-        const res = await fetch(GITHUB_TARGETS_JSON_URL + cacheBust, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          const n = mergeExternalTargets(data, 'targets.json');
-          if (n > 0) {
-            renderTargetEditor();
-            processAll(false);
-            return;
-          }
-        }
-      } catch (e) {}
-
-      if (typeof XLSX !== 'undefined') {
-        try {
-          const resX = await fetch(GITHUB_TARGETS_XLSX_URL + cacheBust, { cache: 'no-store' });
-          if (resX.ok) {
-            const buf = await resX.arrayBuffer();
-            const wb = XLSX.read(buf, { type: 'array' });
-            const firstSheet = wb.Sheets[wb.SheetNames[0]];
-            const matrix = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
-            if (matrix.length >= 3) {
-              const hdr = matrix[1].map(h => String(h || '').trim().toUpperCase());
-              const kIdx = hdr.indexOf('KDTK');
-              const sIdx = hdr.indexOf('SALES');
-              const parsed = {};
-              if (kIdx >= 0) {
-                for (let r = 2; r < matrix.length; r++) {
-                  const row = matrix[r];
-                  const k = String(row[kIdx] || '').trim().toUpperCase();
-                  if (!k) continue;
-                  const prodsusTargets = {};
-                  for (let c = 0; c < hdr.length; c++) {
-                    if (c === kIdx || c === 1 || c === sIdx) continue;
-                    const mod = hdr[c];
-                    const val = row[c];
-                    if (mod && val !== '' && val !== null && val !== undefined) {
-                      prodsusTargets[mod] = parseLooseNumber(val);
-                    }
-                  }
-                  parsed[k] = {
-                    salesTarget: sIdx >= 0 ? parseLooseNumber(row[sIdx]) : 0,
-                    prodsusTargets
-                  };
-                }
-                const n = mergeExternalTargets(parsed, 'master_tgt.xlsx');
-                if (n > 0) {
-                  renderTargetEditor();
-                  processAll(false);
-                }
-              }
-            }
-          }
-        } catch (e) {}
-      }
-    }
-
-    processAll(true);
-    syncTargetsFromGitHub(false);
       };
       reader.readAsText(f);
       e.target.value = '';
@@ -1153,39 +1246,21 @@
             const k = String(r.KDTK || r.kdtk || '').trim().toUpperCase();
             const p = String(r.PRODSUS || r.PRODUK || '').trim().toUpperCase();
             if (!k || !p) return;
-            ensureStoreTarget(k).prodsusTargets[p] = parseLooseNumber(r.TARGET_RP ?? r.TARGET ?? 0);
+            const entry = ensureStoreTarget(k);
+            if ('TARGET_RP' in r || 'TARGET' in r) {
+              entry.prodsusTargets[p] = parseLooseNumber(r.TARGET_RP ?? r.TARGET ?? 0);
+            }
+            if ('TARGET_QTY' in r) {
+              entry.prodsusQtyTargets[p] = parseLooseNumber(r.TARGET_QTY ?? 0);
+            }
             loaded++;
           });
         }
-        // Support format matrix master_tgt.xlsx (Row 2: KDTK, NAMA TOKO, SALES, <PRODSUS...>)
+        // Support format matrix master_tgt.xlsx (Row 1: TARGET RP/QTY, Row 2: KDTK, NAMA TOKO, SALES, <PRODSUS...>)
         if (!wb.SheetNames.includes('TARGET_TOKO') && !wb.SheetNames.includes('TARGET_PRODSUS')) {
-          const firstSheet = wb.Sheets[wb.SheetNames[0]];
-          const matrix = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
-          if (matrix.length >= 3) {
-            const hdr = matrix[1].map(h => String(h || '').trim().toUpperCase());
-            const kIdx = hdr.indexOf('KDTK');
-            const sIdx = hdr.indexOf('SALES');
-            if (kIdx >= 0) {
-              for (let r = 2; r < matrix.length; r++) {
-                const row = matrix[r];
-                const k = String(row[kIdx] || '').trim().toUpperCase();
-                if (!k) continue;
-                const entry = ensureStoreTarget(k);
-                if (sIdx >= 0 && row[sIdx] !== '' && row[sIdx] !== null) {
-                  entry.salesTarget = parseLooseNumber(row[sIdx]);
-                }
-                for (let c = 0; c < hdr.length; c++) {
-                  if (c === kIdx || c === 1 || c === sIdx) continue;
-                  const mod = hdr[c];
-                  const val = row[c];
-                  if (mod && val !== '' && val !== null && val !== undefined) {
-                    entry.prodsusTargets[mod] = parseLooseNumber(val);
-                  }
-                }
-                loaded++;
-              }
-            }
-          }
+          const parsedMatrix = parseMatrixTargets(wb);
+          const n = mergeExternalTargets(parsedMatrix, 'master_tgt.xlsx');
+          loaded += n;
         }
         persistTargets();
         document.getElementById('targetStatus').className = 'status-bar ok';
@@ -1223,6 +1298,115 @@
       }
       if (changed) processAll(false);
     }, 30000);
+    // Sync otomatis master target langsung dari master_tgt.xlsx saat halaman dibuka
+    const GITHUB_TARGETS_XLSX_URL = './master_tgt.xlsx';
+
+    function parseMatrixTargets(wb) {
+      const firstSheet = wb.Sheets[wb.SheetNames[0]];
+      const matrix = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+      const parsed = {};
+      if (matrix.length < 3) return parsed;
+      const hdr1 = matrix[0].map(h => String(h || '').trim().toUpperCase());
+      const hdr2 = matrix[1].map(h => String(h || '').trim().toUpperCase());
+      const kIdx = hdr2.indexOf('KDTK') >= 0 ? hdr2.indexOf('KDTK') : hdr1.indexOf('KDTK');
+      const sIdx = hdr2.indexOf('SALES');
+      if (kIdx < 0) return parsed;
+      for (let r = 2; r < matrix.length; r++) {
+        const row = matrix[r];
+        const k = String(row[kIdx] || '').trim().toUpperCase();
+        if (!k) continue;
+        const prodsusTargets = {};
+        const prodsusQtyTargets = {};
+        for (let c = 0; c < hdr2.length; c++) {
+          if (c === kIdx || c === 1 || c === sIdx) continue;
+          const mod = hdr2[c];
+          if (!mod) continue;
+          const val = row[c];
+          if (val === '' || val === null || val === undefined) continue;
+          const num = parseLooseNumber(val);
+          if ((hdr1[c] || '').includes('QTY')) {
+            prodsusQtyTargets[mod] = num;
+          } else {
+            prodsusTargets[mod] = num;
+          }
+        }
+        parsed[k] = {
+          salesTarget: sIdx >= 0 ? parseLooseNumber(row[sIdx]) : 0,
+          prodsusTargets,
+          prodsusQtyTargets
+        };
+      }
+      return parsed;
+    }
+
+    function mergeExternalTargets(externalObj, sourceLabel) {
+      if (!externalObj || typeof externalObj !== 'object') return 0;
+      let count = 0;
+      Object.keys(externalObj).forEach(kdtk => {
+        const k = String(kdtk || '').trim().toUpperCase();
+        if (!k) return;
+        const src = externalObj[kdtk] || {};
+        const entry = ensureStoreTarget(k);
+        if (src.salesTarget !== undefined && src.salesTarget !== null) {
+          const st = parseLooseNumber(src.salesTarget);
+          if (st > 0 || !entry.salesTarget) entry.salesTarget = st;
+        }
+        if (src.prodsusTargets && typeof src.prodsusTargets === 'object') {
+          Object.keys(src.prodsusTargets).forEach(mod => {
+            const m = String(mod || '').trim().toUpperCase();
+            if (!m) return;
+            entry.prodsusTargets[m] = parseLooseNumber(src.prodsusTargets[mod]);
+          });
+        }
+        if (src.prodsusQtyTargets && typeof src.prodsusQtyTargets === 'object') {
+          Object.keys(src.prodsusQtyTargets).forEach(mod => {
+            const m = String(mod || '').trim().toUpperCase();
+            if (!m) return;
+            entry.prodsusQtyTargets[m] = parseLooseNumber(src.prodsusQtyTargets[mod]);
+          });
+        }
+        count++;
+      });
+      persistTargets();
+      const statusEl = document.getElementById('targetStatus');
+      if (statusEl) {
+        statusEl.className = 'status-bar ok';
+        statusEl.textContent = `Target tersinkron (${sourceLabel}: ${count} toko) + localStorage.`;
+      }
+      return count;
+    }
+
+    async function syncTargetsFromGitHub(forceReload = false) {
+      if (forceReload) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        targetStore = JSON.parse(JSON.stringify(DEFAULT_TARGETS));
+      }
+      const cacheBust = `?v=${forceReload ? Date.now() : Math.floor(Date.now() / 60000)}`;
+      if (typeof XLSX !== 'undefined') {
+        try {
+          const resX = await fetch(GITHUB_TARGETS_XLSX_URL + cacheBust, { cache: 'no-store' });
+          if (resX.ok) {
+            const buf = await resX.arrayBuffer();
+            const wb = XLSX.read(buf, { type: 'array' });
+            const parsed = parseMatrixTargets(wb);
+            const n = mergeExternalTargets(parsed, 'master_tgt.xlsx');
+            if (n > 0) {
+              renderTargetEditor();
+              processAll(false);
+            }
+          }
+        } catch (e) {
+          const statusEl = document.getElementById('targetStatus');
+          if (statusEl && location.protocol === 'file:') {
+            statusEl.className = 'status-bar warn';
+            statusEl.textContent = 'Mode file:// lokal: fetch master_tgt.xlsx diblokir browser. Gunakan tombol Upload Target Excel (.XLSX).';
+          }
+        }
+      }
+    }
+
+
+    syncTargetsFromGitHub(false);
     processAll(true);
   </script>
 </body>
